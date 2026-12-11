@@ -1,0 +1,21 @@
+# Parallel Stream Throughput Audit
+
+> Audit aggregate transfer throughput and concurrency from timestamped per-stream byte counts without double-counting elapsed time.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: A nonempty array of stream IDs, integer start/end timestamps in nanoseconds on one clock, and nonnegative payload byte counts.
+- Output: Wall-span and active-time payload rates, per-stream rates, total bytes, peak simultaneous streams and average concurrency.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Offline arithmetic on completed stream intervals. Rates assume the byte counts represent distinct transferred payload; duplicate application data, retransmissions, shared bottlenecks, actual instantaneous rates and clock uncertainty are not measured. Active time includes any time with at least one stream open, not verified active transmission.
